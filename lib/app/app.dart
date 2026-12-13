@@ -5,9 +5,6 @@ import '../core/theme/aria_motion.dart';
 import '../core/theme/aria_theme.dart';
 import '../core/theme/aria_theme_preset.dart';
 import '../features/ai_models/presentation/controllers/model_manager_controller.dart';
-import '../features/navigation_map/domain/nav_models.dart';
-import '../features/navigation_map/presentation/controllers/navigation_controller.dart';
-import '../features/robot/presentation/controllers/companion_ai_sync_bridge.dart';
 import 'router.dart';
 import 'theme/theme_provider.dart';
 
@@ -25,13 +22,10 @@ class _AICompanionAppState extends ConsumerState<AICompanionApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // Trigger ModelManagerNotifier & NavigationController initialization on cold
-    // startup so existing models load and shared Maps intents / auto sync work.
+    // Trigger ModelManagerNotifier initialization on cold startup so existing models load.
     Future.microtask(() {
       if (mounted) {
         ref.read(modelManagerProvider);
-        ref.read(navigationControllerProvider);
-        ref.read(companionAiSyncBridgeProvider);
       }
     });
   }
@@ -51,24 +45,6 @@ class _AICompanionAppState extends ConsumerState<AICompanionApp>
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<SharedDestinationPayload?>(
-      navigationControllerProvider.select((s) => s.pendingSharedDestination),
-      (prev, next) {
-        if (next == null) return;
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!mounted) return;
-          final currentPath =
-              appRouter.routerDelegate.currentConfiguration.uri.path;
-          if (currentPath == AppConstants.routeSplash ||
-              currentPath == AppConstants.routeOnboarding ||
-              currentPath == AppConstants.routeNavigation) {
-            return;
-          }
-          appRouter.push(AppConstants.routeNavigation);
-        });
-      },
-    );
-
     final themeMode = ref.watch(themeModeProvider);
     final selectedPreset = ref.watch(ariaThemePresetProvider);
     final preferredDarkPreset = ref.watch(ariaDarkThemePresetProvider);

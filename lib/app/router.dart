@@ -11,12 +11,8 @@ import '../features/help/presentation/screens/setup_help_screen.dart';
 import '../features/home/presentation/screens/home_screen.dart';
 import '../features/memory/presentation/screens/memory_manager_screen.dart';
 import '../features/navigation/presentation/main_shell.dart';
-import '../features/navigation_map/presentation/screens/navigation_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/onboarding/presentation/screens/splash_screen.dart';
-import '../features/robot/presentation/screens/aria_link_screen.dart';
-import '../features/robot/presentation/screens/bluetooth_companion_screen.dart';
-import '../features/robot/presentation/screens/sentient_expression_studio_screen.dart';
 import '../features/settings/presentation/screens/appearance_studio_screen.dart';
 import '../features/settings/presentation/screens/companion_customization_screen.dart';
 import '../features/settings/presentation/screens/profile_screen.dart';
@@ -122,15 +118,6 @@ final GoRouter appRouter = GoRouter(
           _buildAriaPage(state: state, child: const AppearanceStudioScreen()),
     ),
 
-    // Live MiniMap Navigation (/navigation)
-    GoRoute(
-      path: AppConstants.routeNavigation,
-      name: 'navigation',
-      parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (context, state) =>
-          _buildAriaPage(state: state, child: const NavigationScreen()),
-    ),
-
     // Stateful Bottom Navigation Shell (preserves state via IndexedStack)
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
@@ -201,33 +188,6 @@ final GoRouter appRouter = GoRouter(
                   pageBuilder: (context, state) => _buildAriaPage(
                     state: state,
                     child: const CompanionCustomizationScreen(),
-                  ),
-                ),
-                GoRoute(
-                  path: 'bluetooth-companion',
-                  name: 'bluetoothCompanion',
-                  parentNavigatorKey: rootNavigatorKey,
-                  pageBuilder: (context, state) => _buildAriaPage(
-                    state: state,
-                    child: const BluetoothCompanionScreen(),
-                  ),
-                ),
-                GoRoute(
-                  path: 'aria-link',
-                  name: 'ariaLink',
-                  parentNavigatorKey: rootNavigatorKey,
-                  pageBuilder: (context, state) => _buildAriaPage(
-                    state: state,
-                    child: const AriaLinkScreen(),
-                  ),
-                ),
-                GoRoute(
-                  path: 'expression-studio',
-                  name: 'expressionStudio',
-                  parentNavigatorKey: rootNavigatorKey,
-                  pageBuilder: (context, state) => _buildAriaPage(
-                    state: state,
-                    child: const SentientExpressionStudioScreen(),
                   ),
                 ),
               ],

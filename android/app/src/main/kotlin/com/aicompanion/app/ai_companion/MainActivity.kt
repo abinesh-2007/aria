@@ -9,9 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import com.aicompanion.app.ai_companion.companion.CompanionPlatformChannel
 import com.aicompanion.app.ai_companion.download.ModelDownloadPlatformChannel
-import com.aicompanion.app.ai_companion.navigation.NavigationPlatformChannel
 import com.aicompanion.app.ai_companion.voice.AudioPlatformChannel
 
 class MainActivity : FlutterActivity() {
@@ -27,8 +25,6 @@ class MainActivity : FlutterActivity() {
     private var audioChannel: AudioPlatformChannel? = null
     private var systemChannel: SystemPlatformChannel? = null
     private var embeddedSearchBridge: EmbeddedSearchBridge? = null
-    private var companionChannel: CompanionPlatformChannel? = null
-    private var navigationChannel: NavigationPlatformChannel? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -74,21 +70,11 @@ class MainActivity : FlutterActivity() {
         val searchBridge = EmbeddedSearchBridge(applicationContext)
         searchBridge.register(flutterEngine.dartExecutor.binaryMessenger)
         embeddedSearchBridge = searchBridge
-
-        val compChannel = CompanionPlatformChannel(applicationContext) { this }
-        compChannel.register(flutterEngine.dartExecutor.binaryMessenger)
-        companionChannel = compChannel
-
-        val navChannel = NavigationPlatformChannel(applicationContext) { this }
-        navChannel.register(flutterEngine.dartExecutor.binaryMessenger)
-        navigationChannel = navChannel
-        navChannel.handleIncomingIntent(intent)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        navigationChannel?.handleIncomingIntent(intent)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -107,12 +93,6 @@ class MainActivity : FlutterActivity() {
         grantResults: IntArray
     ) {
         if (audioChannel?.handleRequestPermissionsResult(requestCode, permissions, grantResults) == true) {
-            return
-        }
-        if (companionChannel?.handleRequestPermissionsResult(requestCode, permissions, grantResults) == true) {
-            return
-        }
-        if (navigationChannel?.handleRequestPermissionsResult(requestCode, permissions, grantResults) == true) {
             return
         }
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
@@ -181,10 +161,6 @@ class MainActivity : FlutterActivity() {
         systemChannel = null
         embeddedSearchBridge?.dispose()
         embeddedSearchBridge = null
-        companionChannel?.cleanUp()
-        companionChannel = null
-        navigationChannel?.cleanUp()
-        navigationChannel = null
         super.onDestroy()
     }
 }

@@ -29,7 +29,6 @@ import 'package:ai_companion/features/help/presentation/screens/setup_help_scree
 import 'package:ai_companion/features/memory/presentation/screens/memory_manager_screen.dart';
 import 'package:ai_companion/features/navigation/presentation/main_shell.dart';
 import 'package:ai_companion/features/onboarding/presentation/screens/onboarding_screen.dart';
-import 'package:ai_companion/features/robot/presentation/screens/bluetooth_companion_screen.dart';
 import 'package:ai_companion/features/settings/presentation/screens/appearance_studio_screen.dart';
 import 'package:ai_companion/features/settings/presentation/screens/companion_customization_screen.dart';
 import 'package:ai_companion/features/settings/presentation/screens/profile_screen.dart';
@@ -207,12 +206,6 @@ GoRouter _buildIntegrationRouter({
                     parentNavigatorKey: rootKey,
                     builder: (context, state) =>
                         const CompanionCustomizationScreen(),
-                  ),
-                  GoRoute(
-                    path: 'bluetooth-companion',
-                    parentNavigatorKey: rootKey,
-                    builder: (context, state) =>
-                        const BluetoothCompanionScreen(),
                   ),
                 ],
               ),
@@ -848,21 +841,6 @@ void main() {
         captureKey,
         screenshotDir,
         '11_model_manager',
-        capturedNames: capturedNames,
-      );
-      router.pop();
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      router.push(AppConstants.routeBluetoothCompanion);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 450));
-      expect(find.byType(BluetoothCompanionScreen), findsOneWidget);
-      await _saveScreenshot(
-        tester,
-        captureKey,
-        screenshotDir,
-        '12_bluetooth_setup',
         capturedNames: capturedNames,
       );
       router.pop();

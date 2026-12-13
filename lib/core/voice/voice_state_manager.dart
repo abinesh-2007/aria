@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../features/robot/application/voice_link_audio_router.dart';
 import '../ai/expressive_speech_metadata.dart';
 import 'audio_permission_service.dart';
 import 'audio_playback_service.dart';
@@ -22,9 +21,6 @@ class VoiceStateManager extends Notifier<VoiceState> {
   late AudioPlaybackService _playbackService;
   late SttService _sttService;
   late TtsService _ttsService;
-  VoiceLinkAudioRouter? _voiceLinkRouter;
-  ActiveAudioRoute _activeInputRoute = ActiveAudioRoute.phone;
-  Timer? _robotMicMaxTimer;
   final String modeName;
 
   StreamSubscription<AudioProgressEvent>? _progressSub;
@@ -47,7 +43,6 @@ class VoiceStateManager extends Notifier<VoiceState> {
 
     _initSubscriptions();
     ref.onDispose(() {
-      _robotMicMaxTimer?.cancel();
       _cleanupSubscriptions();
     });
 
@@ -128,65 +123,8 @@ class VoiceStateManager extends Notifier<VoiceState> {
     _sttService.setLanguage(language);
   }
 
-  /// Initiates microphone capture after validating permissions or VoiceLink robot mic.
+  /// Initiates phone microphone capture after validating permissions.
   Future<bool> startVoiceRecording({int maxDurationSeconds = 60}) async {
-    _voiceLinkRouter ??= ref.read(voiceLinkAudioRouterProvider);
-    final route = _voiceLinkRouter?.resolveInputRoute() ??
-        const AudioRouteResolution(route: ActiveAudioRoute.phone);
-    if (!route.isValid) {
-      state = state.copyWith(
-        recordingStatus: VoiceRecordingStatus.error,
-        errorMessage: route.failureReason,
-      );
-      return false;
-    }
-
-    if (route.route == ActiveAudioRoute.robot && _voiceLinkRouter != null) {
-      if (_ttsService.isSpeaking) {
-        await _ttsService.stop();
-        state = state.copyWith(
-          isTtsSpeaking: false,
-          clearCurrentSpokenText: true,
-        );
-      }
-      _activeInputRoute = ActiveAudioRoute.robot;
-      _voiceLinkRouter!.onRobotMicProgress = (durationMs, rms, _) {
-        if (state.isRecording && _activeInputRoute == ActiveAudioRoute.robot) {
-          state = state.copyWith(
-            recordingDurationMs: durationMs,
-            recordingAmplitude: (rms * 3.5).clamp(0.0, 1.0),
-          );
-        }
-      };
-      state = state.copyWith(
-        recordingStatus: VoiceRecordingStatus.recording,
-        recordingDurationMs: 0,
-        recordingAmplitude: 0.0,
-        isTtsSpeaking: false,
-        clearCurrentSpokenText: true,
-        clearError: true,
-        clearPendingTranscript: true,
-        clearDetectedLanguage: true,
-      );
-      final started = await _voiceLinkRouter!.startRobotMic();
-      if (!started) {
-        _activeInputRoute = ActiveAudioRoute.phone;
-        state = state.copyWith(
-          recordingStatus: VoiceRecordingStatus.error,
-          errorMessage: 'Failed to start robot microphone stream.',
-        );
-        return false;
-      }
-      _robotMicMaxTimer?.cancel();
-      _robotMicMaxTimer = Timer(Duration(seconds: maxDurationSeconds), () {
-        if (state.isRecording && _activeInputRoute == ActiveAudioRoute.robot) {
-          unawaited(stopVoiceRecording());
-        }
-      });
-      return true;
-    }
-
-    _activeInputRoute = ActiveAudioRoute.phone;
     // 1. Check or request microphone permission
     state = state.copyWith(
       recordingStatus: VoiceRecordingStatus.requestingPermission,
@@ -253,14 +191,9 @@ class VoiceStateManager extends Notifier<VoiceState> {
   Future<AudioRecordingResult?> stopVoiceRecording() async {
     if (!state.isRecording) return state.lastRecordingResult;
 
-    _robotMicMaxTimer?.cancel();
-    _robotMicMaxTimer = null;
     state = state.copyWith(recordingStatus: VoiceRecordingStatus.stopping);
     try {
-      final result = _activeInputRoute == ActiveAudioRoute.robot
-          ? await _voiceLinkRouter?.stopRobotMic()
-          : await _recordingService.stopRecording();
-      _activeInputRoute = ActiveAudioRoute.phone;
+      final result = await _recordingService.stopRecording();
       if (result != null) {
         await _processRecordedFile(result);
       } else {
@@ -363,15 +296,8 @@ class VoiceStateManager extends Notifier<VoiceState> {
 
   /// Cancels recording or in-progress transcription and deletes the temporary file.
   Future<void> cancelVoiceRecording() async {
-    _robotMicMaxTimer?.cancel();
-    _robotMicMaxTimer = null;
     state = state.copyWith(recordingStatus: VoiceRecordingStatus.cancelled);
-    if (_activeInputRoute == ActiveAudioRoute.robot) {
-      await _voiceLinkRouter?.cancelRobotAudio();
-      _activeInputRoute = ActiveAudioRoute.phone;
-    } else {
-      await _recordingService.cancelRecording();
-    }
+    await _recordingService.cancelRecording();
     await _sttService.cancelTranscription();
     _deleteCurrentRecordingFile();
 
@@ -457,17 +383,6 @@ class VoiceStateManager extends Notifier<VoiceState> {
       return;
     }
 
-    _voiceLinkRouter ??= ref.read(voiceLinkAudioRouterProvider);
-    final outRoute = _voiceLinkRouter?.resolveOutputRoute() ??
-        const AudioRouteResolution(route: ActiveAudioRoute.phone);
-    if (!outRoute.isValid) {
-      state = state.copyWith(
-        isTtsSpeaking: false,
-        errorMessage: outRoute.failureReason,
-      );
-      return;
-    }
-
     final epoch = ++_speechEpoch;
     state = state.copyWith(
       isTtsSpeaking: true,
@@ -476,14 +391,7 @@ class VoiceStateManager extends Notifier<VoiceState> {
       clearCurrentSpokenMessageId: messageId == null,
       clearError: true,
     );
-    _ttsService.setExternalOutputSink(
-      outRoute.route == ActiveAudioRoute.robot
-          ? _voiceLinkRouter?.sendRobotSpeakerPcm
-          : null,
-      outRoute.route == ActiveAudioRoute.robot
-          ? _voiceLinkRouter?.cancelRobotAudio
-          : null,
-    );
+    _ttsService.setExternalOutputSink(null, null);
     await _ttsService.speakText(
       text,
       modeName: modeName,

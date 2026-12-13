@@ -10,8 +10,6 @@ import '../../../../shared/widgets/shared_widgets.dart';
 import '../../../ai_chat/presentation/controllers/ai_chat_controller.dart';
 import '../../../ai_models/presentation/controllers/model_manager_controller.dart';
 import '../../../companion/presentation/controllers/companion_chat_controller.dart';
-import '../../../robot/domain/companion_state.dart';
-import '../../../robot/presentation/controllers/companion_controller.dart';
 
 /// Clean, real-data ARIA Home overview screen.
 ///
@@ -28,7 +26,6 @@ class HomeScreen extends ConsumerWidget {
     final userProfile = ref.watch(currentUserProvider);
     final modelState = ref.watch(modelManagerProvider);
     final selectedModel = modelState.selectedModel;
-    final bleState = ref.watch(companionControllerProvider);
     final companionChat = ref.watch(companionChatProvider);
     final aiChat = ref.watch(aiChatProvider);
 
@@ -45,9 +42,10 @@ class HomeScreen extends ConsumerWidget {
       aiSessions: aiChat.conversations,
     );
 
-    final (bleLabel, bleStatusType, bleSubtitle) = _bleSummary(
-      bleState,
-      userProfile?.companionPersonality ?? 'Warm & Friendly',
+    final (bleLabel, bleStatusType, bleSubtitle) = (
+      'On-Device',
+      StatusType.localAI,
+      'Persona: ${userProfile?.companionPersonality ?? 'Warm & Friendly'} • Offline-ready companion',
     );
 
     final (modelBadgeLabel, modelBadgeType, modelSubtitle) = _modelSummary(
@@ -290,17 +288,6 @@ class HomeScreen extends ConsumerWidget {
                   onTap: () => context.go(AppConstants.routeMemory),
                 ),
                 _QuickLaunchChip(
-                  icon: Icons.bluetooth_connected_rounded,
-                  label: 'Companion BLE',
-                  onTap: () =>
-                      context.push(AppConstants.routeBluetoothCompanion),
-                ),
-                _QuickLaunchChip(
-                  icon: Icons.navigation_rounded,
-                  label: 'MiniMap Nav',
-                  onTap: () => context.push(AppConstants.routeNavigation),
-                ),
-                _QuickLaunchChip(
                   icon: Icons.help_outline_rounded,
                   label: 'Setup Guide',
                   onTap: () => context.push(AppConstants.routeHelp),
@@ -394,35 +381,6 @@ class HomeScreen extends ConsumerWidget {
           ],
         ),
       ),
-    );
-  }
-
-  (String, StatusType, String) _bleSummary(
-    CompanionState bleState,
-    String persona,
-  ) {
-    if (bleState.isConnected) {
-      final device = bleState.connectedDeviceName ?? 'ARIA-Orbit';
-      final batteryPart = bleState.battery != null
-          ? ' • Battery: ${bleState.battery!.percentage}%'
-          : '';
-      return (
-        'BLE Connected',
-        StatusType.success,
-        '$device$batteryPart • Persona: $persona',
-      );
-    }
-    if (bleState.isBusy) {
-      return (
-        'Connecting',
-        StatusType.info,
-        'Searching for companion device • Persona: $persona',
-      );
-    }
-    return (
-      'On-Device',
-      StatusType.localAI,
-      'Persona: $persona • Offline-ready companion',
     );
   }
 

@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/design_system.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
-import '../../../robot/presentation/controllers/companion_controller.dart';
 
 /// Built-in ARIA User Guide & Troubleshooting screen (`/help`) with
 /// English and Tamil language switching.
@@ -30,7 +29,6 @@ class _SetupHelpScreenState extends ConsumerState<SetupHelpScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final companionCtrl = ref.read(companionControllerProvider.notifier);
 
     final sections = _isTamil ? _tamilSections : _englishSections;
     final q = _query.trim().toLowerCase();
@@ -139,13 +137,6 @@ class _SetupHelpScreenState extends ConsumerState<SetupHelpScreen> {
                       context,
                     )?.push(AppConstants.routeAppearanceStudio),
                   ),
-                  AppButton(
-                    label: _isTamil ? 'ஆப் தகவல்' : 'Android App Info',
-                    icon: Icons.settings_applications_outlined,
-                    variant: AppButtonVariant.ghost,
-                    compact: true,
-                    onPressed: companionCtrl.openAppInfoSettings,
-                  ),
                 ],
               ),
             ),
@@ -176,8 +167,6 @@ class _SetupHelpScreenState extends ConsumerState<SetupHelpScreen> {
                             router.push(section.actionRoute!);
                           }
                         }
-                      : section.isNotificationAccessAction
-                      ? companionCtrl.openNotificationAccessSettings
                       : null,
                 ),
                 const SizedBox(height: AriaSpacing.md),
@@ -288,8 +277,6 @@ class _HelpSection {
   final List<String> steps;
   final String? actionLabel;
   final String? actionRoute;
-  final bool isNotificationAccessAction;
-
   const _HelpSection({
     required this.icon,
     required this.title,
@@ -297,7 +284,6 @@ class _HelpSection {
     required this.steps,
     this.actionLabel,
     this.actionRoute,
-    this.isNotificationAccessAction = false,
   });
 }
 
@@ -387,31 +373,6 @@ const List<_HelpSection> _englishSections = [
     ],
     actionLabel: 'Open AI Chat',
     actionRoute: AppConstants.routeChat,
-  ),
-  _HelpSection(
-    icon: Icons.bluetooth_connected_rounded,
-    title: 'Bluetooth Hardware Companion (ARIA-Orbit)',
-    summary: 'Optional ESP32-C3 OLED desk companion pairing over BLE.',
-    steps: [
-      'Power on your ARIA-Orbit device and keep Bluetooth turned on in Android.',
-      'Open Settings → Bluetooth Companion, grant Bluetooth permission, and tap Scan for Devices.',
-      'Select ARIA-Orbit to sync phone battery and optional Now Playing media status.',
-    ],
-    actionLabel: 'Open Bluetooth Companion',
-    actionRoute: AppConstants.routeBluetoothCompanion,
-  ),
-  _HelpSection(
-    icon: Icons.notifications_active_outlined,
-    title: 'Restricted Notification Access (Android 13+ Sideload)',
-    summary: 'Manual steps when Android grays out Notification Access for sideloaded APKs.',
-    steps: [
-      'Open Android Settings → Apps → ARIA (or tap Android App Info above).',
-      'Tap the ⋮ (three-dot) menu in the top-right corner of App Info.',
-      'Tap "Allow restricted settings" and authenticate with your PIN or fingerprint.',
-      'Now open Notification Access and toggle ARIA on (only needed for ARIA-Orbit music sync).',
-    ],
-    actionLabel: 'Open Notification Access',
-    isNotificationAccessAction: true,
   ),
   _HelpSection(
     icon: Icons.storage_rounded,
@@ -522,29 +483,6 @@ const List<_HelpSection> _tamilSections = [
     ],
     actionLabel: 'AI Chat திறக்க',
     actionRoute: AppConstants.routeChat,
-  ),
-  _HelpSection(
-    icon: Icons.bluetooth_connected_rounded,
-    title: 'ப்ளூடூத் துணை சாதனம் (ARIA-Orbit)',
-    summary: 'ESP32-C3 ARIA-Orbit OLED சாதனத்துடன் இணைத்தல்.',
-    steps: [
-      'உங்கள் ARIA-Orbit சாதனத்தை இயக்கி, மொபைலில் Bluetooth-ஐ ஆன் செய்யவும்.',
-      'Settings → Bluetooth Companion சென்று Bluetooth அனுமதி வழங்கி Scan for Devices அழுத்தவும்.',
-    ],
-    actionLabel: 'ப்ளூடூத் அமைப்புகள்',
-    actionRoute: AppConstants.routeBluetoothCompanion,
-  ),
-  _HelpSection(
-    icon: Icons.notifications_active_outlined,
-    title: 'கட்டுப்படுத்தப்பட்ட அறிவிப்பு அனுமதி (Android 13+)',
-    summary: 'Sideload செய்த APK-க்கு Notification Access அனுமதி வழங்கும் முறை.',
-    steps: [
-      'Android Settings → Apps → ARIA (அல்லது மேலுள்ள "ஆப் தகவல்" பொத்தானை) திறக்கவும்.',
-      'வலது மேல் மூலையில் உள்ள ⋮ மெனுவைத் தட்டி "Allow restricted settings" என்பதைத் தேர்ந்தெடுக்கவும்.',
-      'பின்னர் Notification Access திறந்து ARIA-வை இயக்கவும் (ARIA-Orbit இசை ஒத்திசைவுக்கு மட்டுமே தேவை).',
-    ],
-    actionLabel: 'அறிவிப்பு அனுமதி திறக்க',
-    isNotificationAccessAction: true,
   ),
   _HelpSection(
     icon: Icons.build_circle_outlined,

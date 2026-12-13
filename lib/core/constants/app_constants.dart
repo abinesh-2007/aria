@@ -23,10 +23,5 @@ class AppConstants {
   static const String routeSettings = '/settings';
   static const String routeProfile = '/settings/profile';
   static const String routeCompanionCustomization = '/settings/companion';
-  static const String routeBluetoothCompanion = '/settings/bluetooth-companion';
-  static const String routeAriaLink = '/settings/aria-link';
-  static const String routeExpressionStudio = '/settings/expression-studio';
-  static const String routeNavigation = '/navigation';
   static const String routeAppearanceStudio = '/appearance-studio';
-  static const String routeRobot = '/robot';
 }

@@ -7,7 +7,6 @@ import '../../../../core/aria_core/aria_core.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/design_system.dart';
 import '../../../ai_models/presentation/controllers/model_manager_controller.dart';
-import '../../../navigation_map/presentation/controllers/navigation_controller.dart';
 import '../controllers/onboarding_controller.dart';
 
 /// Branded ARIA Living Intelligence launch screen that awakens the 3D
@@ -95,14 +94,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         ? AppConstants.routeCompanion
         : AppConstants.routeOnboarding;
 
-    final hasPendingShare =
-        ref.read(navigationControllerProvider).pendingSharedDestination != null;
-
     try {
       context.go(targetRoute);
-      if (hasPendingShare && shouldSkipWizard && mounted) {
-        context.push(AppConstants.routeNavigation);
-      }
     } catch (_) {}
   }
 

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/design_system.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
@@ -123,16 +122,10 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
             ),
             const SizedBox(height: AriaSpacing.lg),
             AppButton(
-              label: 'Pair Real Hardware (Bluetooth)',
-              icon: Icons.bluetooth_searching_rounded,
+              label: 'Close',
               width: double.infinity,
               variant: AppButtonVariant.secondary,
-              onPressed: () {
-                Navigator.pop(ctx);
-                GoRouter.maybeOf(
-                  context,
-                )?.push(AppConstants.routeBluetoothCompanion);
-              },
+              onPressed: () => Navigator.pop(ctx),
             ),
           ],
         ),

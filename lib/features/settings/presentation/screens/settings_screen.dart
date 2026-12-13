@@ -19,8 +19,6 @@ import '../../../../shared/providers/shared_providers.dart';
 import '../../../../shared/widgets/app_voice_settings_sheet.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../../../ai_models/presentation/controllers/model_manager_controller.dart';
-import '../../../robot/domain/companion_state.dart';
-import '../../../robot/presentation/controllers/companion_controller.dart';
 
 /// Clean, searchable 10-group Living Intelligence Settings experience for ARIA.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -151,29 +149,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     return ('Not Installed', StatusType.offline);
   }
 
-  (String, StatusType) _bluetoothBadge(CompanionState btState) {
-    if (!btState.bluetoothSupported) {
-      return ('Unsupported', StatusType.error);
-    }
-    if (!btState.hasBluetoothPermissions) {
-      return ('Setup', StatusType.warning);
-    }
-    if (!btState.bluetoothEnabled) {
-      return ('Off', StatusType.offline);
-    }
-    return switch (btState.connectionState) {
-      CompanionConnectionState.connected => ('Connected', StatusType.success),
-      CompanionConnectionState.scanning => ('Searching', StatusType.info),
-      CompanionConnectionState.connecting ||
-      CompanionConnectionState.reconnecting => (
-        'Connecting',
-        StatusType.warning,
-      ),
-      CompanionConnectionState.error => ('Error', StatusType.error),
-      CompanionConnectionState.disconnected => ('Ready', StatusType.offline),
-    };
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -185,7 +160,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final userProfile = ref.watch(currentUserProvider);
     final promptConfig = ref.watch(promptConfigurationProvider);
     final modelState = ref.watch(modelManagerProvider);
-    final btState = ref.watch(companionControllerProvider);
     final searchSettings = ref.watch(searchSettingsProvider);
 
     final renderedPreset = tokens.preset;
@@ -253,16 +227,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       'nickname',
       companionName,
     ]);
-    final showBluetooth = _matchesQuery([
-      'bluetooth',
-      'device',
-      'connections',
-      'orbit',
-      'esp32',
-      'oled',
-      'robot',
-      'music sync',
-    ]);
     final showPrivacyMemory = _matchesQuery([
       'privacy',
       'memory',
@@ -314,7 +278,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         showAiModels ||
         showVoiceLang ||
         showCompanion ||
-        showBluetooth ||
         showPrivacyMemory ||
         showDownloadsStorage ||
         showSetupHelp ||
@@ -322,7 +285,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         showDiagnostics;
 
     final (modelBadgeText, modelBadgeType) = _modelStatusBadge(modelState);
-    final (btBadgeText, btBadgeType) = _bluetoothBadge(btState);
     final downloadedCount =
         modelState.models.where((m) => m.isDownloaded).length;
 
@@ -512,43 +474,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         onTap: () => context.push(
                           AppConstants.routeCompanionCustomization,
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AriaSpacing.sm),
-                ],
-
-                // Group 5: Bluetooth and Device Connections
-                if (showBluetooth) ...[
-                  AppSettingsSection(
-                    title: 'Bluetooth and Device Connections',
-                    children: [
-                      AppSettingsRow(
-                        icon: Icons.hub_outlined,
-                        title: 'ARIA Link',
-                        subtitle:
-                            'Connect robot, test mic/speaker & manual AI voice center',
-                        trailing: AppStatusBadge(
-                          label: btState.voiceLink.audioWifiConnected
-                              ? 'Voice Ready'
-                              : btBadgeText,
-                          type: btState.voiceLink.audioWifiConnected
-                              ? StatusType.success
-                              : btBadgeType,
-                        ),
-                        onTap: () => context.push(AppConstants.routeAriaLink),
-                      ),
-                      AppSettingsRow(
-                        icon: Icons.bluetooth_connected_rounded,
-                        title: 'Bluetooth Companion',
-                        subtitle:
-                            'Pair ARIA-Orbit OLED & sync battery and media',
-                        trailing: AppStatusBadge(
-                          label: btBadgeText,
-                          type: btBadgeType,
-                        ),
-                        onTap: () =>
-                            context.push(AppConstants.routeBluetoothCompanion),
                       ),
                     ],
                   ),

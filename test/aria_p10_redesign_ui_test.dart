@@ -10,7 +10,6 @@ import 'package:ai_companion/features/memory/presentation/screens/memory_manager
 import 'package:ai_companion/features/navigation/presentation/main_shell.dart';
 import 'package:ai_companion/features/onboarding/presentation/controllers/onboarding_controller.dart';
 import 'package:ai_companion/features/onboarding/presentation/screens/onboarding_screen.dart';
-import 'package:ai_companion/features/robot/presentation/screens/bluetooth_companion_screen.dart';
 import 'package:ai_companion/features/settings/presentation/screens/appearance_studio_screen.dart';
 import 'package:ai_companion/features/settings/presentation/screens/companion_customization_screen.dart';
 import 'package:ai_companion/features/settings/presentation/screens/profile_screen.dart';
@@ -231,18 +230,13 @@ void main() {
         expect(find.text('Test Voice'), findsOneWidget);
         expect(find.text('Test Mic'), findsOneWidget);
 
-        // Step 6: Optional Phone Features -> Skip / Set Up Later advances to Step 7
-        await tester.tap(find.text('Continue'));
+        // Step 6: On-Device AI & Voice Ready -> Continue advances to Step 7
+        await tester.tap(find.text('Continue').last);
         await tester.pumpAndSettle();
         expect(find.textContaining('Step 6 of 7'), findsOneWidget);
-        expect(find.text('Optional Phone & Hardware Features'), findsOneWidget);
+        expect(find.text('On-Device AI & Voice Ready'), findsOneWidget);
 
-        await tester.scrollUntilVisible(
-          find.text('Skip / Set Up Later'),
-          200,
-          scrollable: find.byType(Scrollable).last,
-        );
-        await tester.tap(find.text('Skip / Set Up Later'));
+        await tester.tap(find.text('Continue').last);
         await tester.pumpAndSettle();
 
         // Step 7: Ready to Start
@@ -269,11 +263,11 @@ void main() {
         expect(find.text('Setup Guide & Help'), findsOneWidget);
         expect(find.text('How Offline AI Works'), findsOneWidget);
 
-        // Filter by Bluetooth
-        await tester.enterText(find.byType(TextField).first, 'Bluetooth');
+        // Filter by Storage
+        await tester.enterText(find.byType(TextField).first, 'Storage');
         await tester.pumpAndSettle();
         expect(
-          find.text('Bluetooth Hardware Companion (ARIA-Orbit)'),
+          find.text('Storage & Safe Resets'),
           findsOneWidget,
         );
         expect(find.text('How Offline AI Works'), findsNothing);
@@ -373,12 +367,12 @@ void main() {
         expect(find.text('Settings'), findsOneWidget);
         expect(find.text('AI and Models'), findsOneWidget);
 
-        // Search for "Bluetooth"
+        // Search for "Voice"
         final searchField = find.byType(TextField).first;
-        await tester.enterText(searchField, 'Bluetooth');
+        await tester.enterText(searchField, 'Voice');
         await tester.pumpAndSettle();
 
-        expect(find.text('Bluetooth and Device Connections'), findsOneWidget);
+        expect(find.text('Voice and Languages'), findsOneWidget);
         expect(find.text('AI and Models'), findsNothing);
         expect(tester.takeException(), isNull);
       },
@@ -560,10 +554,6 @@ void main() {
           (
             name: 'AppearanceStudioScreen',
             build: () => const AppearanceStudioScreen(),
-          ),
-          (
-            name: 'BluetoothCompanionScreen',
-            build: () => const BluetoothCompanionScreen(),
           ),
           (
             name: 'MemoryManagerScreen',
@@ -769,14 +759,9 @@ void main() {
         await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
 
-        // Step 6: Optional Features -> Skip / Set Up Later
+        // Step 6: On-Device AI & Voice Ready -> Continue
         expect(find.textContaining('Step 6 of 7'), findsOneWidget);
-        await tester.scrollUntilVisible(
-          find.text('Skip / Set Up Later'),
-          200,
-          scrollable: find.byType(Scrollable).last,
-        );
-        await tester.tap(find.text('Skip / Set Up Later'));
+        await tester.tap(find.text('Continue').last);
         await tester.pumpAndSettle();
 
         // Step 7: Meet ARIA -> Open ARIA -> lands on Companion

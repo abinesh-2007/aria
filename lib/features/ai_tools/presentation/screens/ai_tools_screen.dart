@@ -31,16 +31,6 @@ class AIToolsScreen extends ConsumerWidget {
 
     final tools = <_ToolItem>[
       _ToolItem(
-        title: 'Live MiniMap Navigation',
-        description:
-            'OpenStreetMap turn-by-turn navigation & heading-up 128×64 OLED MiniMap for ARIA-Orbit.',
-        icon: Icons.navigation_rounded,
-        statusLabel: 'OSM + BLE',
-        statusType: StatusType.localAI,
-        actionLabel: 'Open Navigation',
-        route: AppConstants.routeNavigation,
-      ),
-      _ToolItem(
         title: 'Web Search (SearchMob)',
         description:
             'Optional live web retrieval with grounded citations, or keep ARIA strictly offline.',
@@ -184,9 +174,7 @@ class AIToolsScreen extends ConsumerWidget {
     if (router == null) return;
     if (route == AppConstants.routeModelManager ||
         route == AppConstants.routeHelp ||
-        route == AppConstants.routeAppearanceStudio ||
-        route == AppConstants.routeBluetoothCompanion ||
-        route == AppConstants.routeNavigation) {
+        route == AppConstants.routeAppearanceStudio) {
       router.push(route);
     } else {
       router.go(route);

@@ -21,7 +21,6 @@ import '../../../../shared/providers/shared_providers.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../../../ai_models/domain/download_state.dart';
 import '../../../ai_models/presentation/controllers/model_manager_controller.dart';
-import '../../../robot/presentation/controllers/companion_controller.dart';
 import '../controllers/onboarding_controller.dart';
 
 /// Shared living 3D ARIA Core stage that smoothly increases in atmospheric
@@ -1108,8 +1107,7 @@ class _VoiceSetupStepState extends ConsumerState<VoiceSetupStep> {
           },
           grantLabel: 'Allow Microphone',
           onRequestPermission: _requestMicPermission,
-          onOpenSettings: () =>
-              ref.read(companionControllerProvider.notifier).openAppInfoSettings(),
+          onOpenSettings: _requestMicPermission,
         ),
         const SizedBox(height: AriaSpacing.md),
 
@@ -1183,7 +1181,7 @@ class _VoiceSetupStepState extends ConsumerState<VoiceSetupStep> {
   }
 }
 
-/// Step 6: Optional Phone Features (Bluetooth, Companion Device, Notification Access).
+/// Step 6: Optional Phone Features (hardware companion deferred during Stage R0 reset).
 class OptionalFeaturesSetupStep extends ConsumerWidget {
   final VoidCallback onSkipOptional;
 
@@ -1196,22 +1194,6 @@ class OptionalFeaturesSetupStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final companionState = ref.watch(companionControllerProvider);
-    final companionCtrl = ref.read(companionControllerProvider.notifier);
-
-    final coreState = companionState.isBusy
-        ? AriaCoreVisualState.searching
-        : AriaCoreVisualState.idle;
-    final coreLabel = companionState.isConnected
-        ? 'Connected to ${companionState.connectedDeviceName ?? 'ARIA-Orbit'}'
-        : companionState.isBusy
-        ? 'Searching for ARIA-Orbit...'
-        : 'Optional Companion Link';
-    final coreStatusType = companionState.isConnected
-        ? StatusType.success
-        : companionState.isBusy
-        ? StatusType.info
-        : StatusType.standby;
 
     return ListView(
       padding: EdgeInsets.symmetric(
@@ -1219,16 +1201,16 @@ class OptionalFeaturesSetupStep extends ConsumerWidget {
         vertical: AriaSpacing.md,
       ),
       children: [
-        _OnboardingCoreStage(
+        const _OnboardingCoreStage(
           stepNumber: 6,
-          state: coreState,
-          statusLabel: coreLabel,
-          statusType: coreStatusType,
+          state: AriaCoreVisualState.idle,
+          statusLabel: 'On-Device Mode Ready',
+          statusType: StatusType.standby,
           size: 96,
         ),
         const SizedBox(height: AriaSpacing.md),
         Text(
-          'Optional Phone & Hardware Features',
+          'On-Device AI & Voice Ready',
           textHeightBehavior: AriaTypography.multilingualHeightBehavior,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.bold,
@@ -1236,97 +1218,16 @@ class OptionalFeaturesSetupStep extends ConsumerWidget {
         ),
         const SizedBox(height: AriaSpacing.xs),
         Text(
-          'Everything here is completely optional. Skip this step if you only want on-device AI chat and voice.',
+          'ARIA is ready for offline AI chat and voice conversations on your phone. Tap continue to finish setup.',
           textHeightBehavior: AriaTypography.multilingualHeightBehavior,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: colors.onSurfaceVariant,
           ),
         ),
         const SizedBox(height: AriaSpacing.lg),
-
-        AppPermissionRationaleCard(
-          icon: Icons.bluetooth_connected_rounded,
-          title: 'Bluetooth Companion (ARIA-Orbit)',
-          rationale:
-              'Pair with an optional ESP32-C3 ARIA-Orbit OLED companion desk device to sync phone battery and media info over BLE.',
-          privacyNote:
-              'Bluetooth is only used for nearby companion hardware — no location tracking.',
-          status: companionState.hasBluetoothPermissions
-              ? PermissionCardStatus.granted
-              : PermissionCardStatus.notGranted,
-          grantLabel: 'Allow Bluetooth',
-          onRequestPermission: companionCtrl.requestBluetoothPermissions,
-          secondaryLabel: 'Open Pairing Screen',
-          onSecondary: () => GoRouter.maybeOf(
-            context,
-          )?.push(AppConstants.routeBluetoothCompanion),
-        ),
-        const SizedBox(height: AriaSpacing.md),
-
-        // Accurate manual Android 13+ sideloaded Restricted Notification Access guide
-        AppCard(
-          leading: Icon(
-            Icons.notifications_active_outlined,
-            color: colors.primary,
-          ),
-          title: 'Notification Access (Optional Music Sync)',
-          subtitle: companionState.hasNotificationAccess
-              ? 'Enabled — media playback info can sync to ARIA-Orbit.'
-              : 'Needed only to display currently playing music on an ARIA-Orbit OLED screen.',
-          trailing: AppStatusBadge(
-            label: companionState.hasNotificationAccess
-                ? 'Enabled'
-                : 'Optional',
-            type: companionState.hasNotificationAccess
-                ? StatusType.success
-                : StatusType.standby,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Sideloaded APK on Android 13+:',
-                style: theme.textTheme.labelLarge,
-              ),
-              const SizedBox(height: AriaSpacing.xs),
-              const _BulletLine(
-                '1. Tap "Open App Info" below, then tap the ⋮ menu (top-right).',
-              ),
-              const _BulletLine(
-                '2. Select "Allow restricted settings" and confirm.',
-              ),
-              const _BulletLine(
-                '3. Return here, tap "Notification Access", and toggle ARIA on.',
-              ),
-              const SizedBox(height: AriaSpacing.md),
-              Wrap(
-                spacing: AriaSpacing.sm,
-                runSpacing: AriaSpacing.sm,
-                children: [
-                  AppButton(
-                    label: 'Open App Info',
-                    icon: Icons.info_outline_rounded,
-                    variant: AppButtonVariant.secondary,
-                    compact: true,
-                    onPressed: companionCtrl.openAppInfoSettings,
-                  ),
-                  AppButton(
-                    label: 'Notification Access',
-                    icon: Icons.notifications_outlined,
-                    variant: AppButtonVariant.tonal,
-                    compact: true,
-                    onPressed: companionCtrl.openNotificationAccessSettings,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: AriaSpacing.lg),
-
         AppButton(
-          label: 'Skip / Set Up Later',
-          variant: AppButtonVariant.ghost,
+          label: 'Continue',
+          variant: AppButtonVariant.primary,
           width: double.infinity,
           onPressed: onSkipOptional,
         ),
@@ -1354,7 +1255,6 @@ class ReadyToStartSetupStep extends ConsumerWidget {
     final setup = ref.watch(onboardingSetupProvider);
     final modelState = ref.watch(modelManagerProvider);
     final voicePacks = ref.watch(voicePackManagerProvider);
-    final companionState = ref.watch(companionControllerProvider);
 
     final modelReady =
         modelState.isAnyModelLoaded || modelState.selectedModel.isDownloaded;
@@ -1474,15 +1374,9 @@ class ReadyToStartSetupStep extends ConsumerWidget {
         _CheckRowCard(
           icon: Icons.bluetooth_connected_rounded,
           title: 'Optional Hardware Companion',
-          subtitle: companionState.isConnected
-              ? 'Connected to ${companionState.connectedDeviceName ?? 'ARIA-Orbit'}.'
-              : setup.skippedOptionalFeatures
-              ? 'Skipped for now — available anytime in Settings.'
-              : 'Ready to pair whenever you have an ARIA-Orbit device.',
-          badgeLabel: companionState.isConnected ? 'Connected' : 'Optional',
-          badgeType: companionState.isConnected
-              ? StatusType.success
-              : StatusType.standby,
+          subtitle: 'Available once hardware reset setup is completed.',
+          badgeLabel: 'Optional',
+          badgeType: StatusType.standby,
         ),
         const SizedBox(height: AriaSpacing.lg),
 
