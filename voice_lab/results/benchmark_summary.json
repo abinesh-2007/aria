@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-11-20 23:38:27",
+  "hardware": {
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "cpu_cores": 8,
+    "logical_processors": 12,
+    "total_system_ram_mb": 16013.10546875
+  },
+  "model_loading": {
+    "model_name": "ai4bharat/indic-parler-tts",
+    "load_time_sec": 0.767,
+    "loaded_successfully": false,
+    "ram_after_load_mb": 592.4,
+    "vram_after_load_mb": 0.0,
+    "ram_increase_mb": 98.9,
+    "vram_increase_mb": 0.0
+  },
+  "runs": [],
+  "disk_footprint": {
+    "hf_cache_dir": "A:\\app\\voice_lab\\.hf_cache",
+    "hf_cache_size_bytes": 2,
+    "hf_cache_size_mb": 0.0
+  },
+  "status": "failed_model_load",
+  "failure_reason": "Gated repository access or authentication required"
+}

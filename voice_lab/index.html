@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARIA Voice 2.0 — Indic Parler-TTS Listening Lab</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --heading: #58a6ff;
+      --accent: #238636;
+      --accent-hover: #2ea043;
+      --tag-bg: #21262d;
+      --warning: #d29922;
+      --danger: #f85149;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      color: var(--heading);
+      margin: 0 0 8px 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      margin-right: 8px;
+    }
+    .badge-gpu { color: #7ee787; border-color: #238636; }
+    .badge-gated { color: #f85149; border-color: #da3633; }
+    .notice {
+      background: #1f1d18;
+      border: 1px solid var(--warning);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .notice h3 { margin-top: 0; color: var(--warning); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: #f0f6fc;
+      margin-bottom: 8px;
+    }
+    .card-prompt {
+      font-size: 13px;
+      color: #8b949e;
+      background: #0d1117;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      border-left: 3px solid var(--heading);
+    }
+    .card-meta {
+      font-size: 12px;
+      color: #8b949e;
+      margin-bottom: 12px;
+    }
+    audio {
+      width: 100%;
+      height: 36px;
+      margin-top: 8px;
+    }
+    .section-title {
+      font-size: 18px;
+      color: #f0f6fc;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-top: 32px;
+      margin-bottom: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    th {
+      background: #21262d;
+      color: #f0f6fc;
+    }
+    code {
+      background: #21262d;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ARIA Voice 2.0 — Indic Parler-TTS Listening Lab</h1>
+      <div>
+        <span class="badge badge-gpu">NVIDIA RTX 3050 6GB (CUDA 12.6)</span>
+        <span class="badge">Model: ai4bharat/indic-parler-tts</span>
+        <span class="badge">Isolated in A:\app\voice_lab</span>
+      </div>
+    </header>
+
+    <div class="notice">
+      <h3>⚠️ Hugging Face Gated Model Access Requirement</h3>
+      <p>The repository <code>ai4bharat/indic-parler-tts</code> is gated by AI4Bharat on Hugging Face.</p>
+      <p>To enable audio sample generation:</p>
+      <ol>
+        <li>Visit <a href="https://huggingface.co/ai4bharat/indic-parler-tts" target="_blank" style="color:#58a6ff;">https://huggingface.co/ai4bharat/indic-parler-tts</a> and accept terms.</li>
+        <li>Generate a Hugging Face user token at <a href="https://huggingface.co/settings/tokens" target="_blank" style="color:#58a6ff;">https://huggingface.co/settings/tokens</a>.</li>
+        <li>In terminal: <code>.\voice_lab\.venv\Scripts\huggingface-cli login</code></li>
+        <li>Run: <code>.\voice_lab\.venv\Scripts\python.exe voice_lab\generate_samples.py --all-presets</code></li>
+      </ol>
+      <p>All downloaded weights (~3.5 GB) will be cached safely in <code>A:\app\voice_lab\.hf_cache</code> without filling up Drive C:.</p>
+    </div>
+
+    <div class="section-title">Part 1: Unified Voice Candidate (Jaya) Across Languages</div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">English</span> Jaya — Warm Buddy</div>
+          <div class="card-prompt">"Hey! I'm Aria, your little AI buddy!"</div>
+          <div class="card-meta">Style: Friendly, clear, moderate tone | Speaker: Jaya</div>
+        </div>
+        <div>
+          <audio controls src="samples/unified_jaya_en_01_neutral.wav"></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">English</span> Jaya — Conversational Inquiry</div>
+          <div class="card-prompt">"How was your day? Tell me everything!"</div>
+          <div class="card-meta">Style: Friendly, clear, moderate tone | Speaker: Jaya</div>
+        </div>
+        <div>
+          <audio controls src="samples/unified_jaya_en_02_neutral.wav"></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">Tamil</span> Jaya — Greeting & Well-being</div>
+          <div class="card-prompt">"ஹேய்! நான் உன் ஆரியா! இன்னைக்கு எப்படி இருக்க?"</div>
+          <div class="card-meta">Style: Tamil native phrasing | Speaker: Jaya</div>
+        </div>
+        <div>
+          <audio controls src="samples/unified_jaya_ta_01_neutral.wav"></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">Tamil</span> Jaya — Empathy & Comfort</div>
+          <div class="card-prompt">"என்னாச்சு? ஏன் சோகமா இருக்க? என்கிட்ட சொல்லு."</div>
+          <div class="card-meta">Style: Tamil native phrasing | Speaker: Jaya</div>
+        </div>
+        <div>
+          <audio controls src="samples/unified_jaya_ta_02_neutral.wav"></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">Tanglish</span> Jaya — Code-Mixed Casual</div>
+          <div class="card-prompt">"Hey! Naan un Aria da! Inniki epdi irukka?"</div>
+          <div class="card-meta">Style: Romanized Tamil / English mix | Speaker: Jaya</div>
+        </div>
+        <div>
+          <audio controls src="samples/unified_jaya_tanglish_01_neutral.wav"></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">Hindi</span> Jaya — Devanagari Greeting</div>
+          <div class="card-prompt">"अरे! मैं तुम्हारी आरिया हूँ! आज कैसे हो?"</div>
+          <div class="card-meta">Style: Hindi native phrasing | Speaker: Jaya</div>
+        </div>
+        <div>
+          <audio controls src="samples/unified_jaya_hi_01_neutral.wav"></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">Hinglish</span> Jaya — Romanized Hindi Casual</div>
+          <div class="card-prompt">"Arre yaar! Main Aria hoon! Aaj kaise ho?"</div>
+          <div class="card-meta">Style: Romanized Hindi / English mix | Speaker: Jaya</div>
+        </div>
+        <div>
+          <audio controls src="samples/unified_jaya_hinglish_01_neutral.wav"></audio>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Part 2: Speaker Voice Comparison (Jaya vs Reference Speakers)</div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">English Ref</span> Mary — Baseline Voice</div>
+          <div class="card-prompt">"Hey! I'm Aria, your little AI buddy!"</div>
+          <div class="card-meta">Official reference voice for English | Speaker: Mary</div>
+        </div>
+        <div>
+          <audio controls src="samples/ref_mary_en_01_neutral.wav"></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">Tamil Ref</span> Jaya — Baseline Voice</div>
+          <div class="card-prompt">"ஹேய்! நான் உன் ஆரியா! இன்னைக்கு எப்படி இருக்க?"</div>
+          <div class="card-meta">Official reference voice for Tamil | Speaker: Jaya</div>
+        </div>
+        <div>
+          <audio controls src="samples/ref_jaya_ta_01_neutral.wav"></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">Hindi Ref</span> Divya — Baseline Voice</div>
+          <div class="card-prompt">"अरे! मैं तुम्हारी आरिया हूँ! आज कैसे हो?"</div>
+          <div class="card-meta">Official reference voice for Hindi | Speaker: Divya</div>
+        </div>
+        <div>
+          <audio controls src="samples/ref_divya_hi_01_neutral.wav"></audio>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Part 3: Emotional Expression Tests (Jaya)</div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">Happy & Excited</span> High Energy</div>
+          <div class="card-prompt">"Hey! I'm Aria, your little AI buddy!"</div>
+          <div class="card-meta">Warm cheerful smile, excited enthusiastic tone</div>
+        </div>
+        <div>
+          <audio controls src="samples/expression_jaya_happy.wav"></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">Gentle & Comforting</span> Soothing</div>
+          <div class="card-prompt">"Hey! I'm Aria, your little AI buddy!"</div>
+          <div class="card-meta">Soft, gentle, slow, soothing voice</div>
+        </div>
+        <div>
+          <audio controls src="samples/expression_jaya_gentle.wav"></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">Playful & Energetic</span> Lively</div>
+          <div class="card-prompt">"Hey! I'm Aria, your little AI buddy!"</div>
+          <div class="card-meta">Playful, lively, energetic conversational delivery</div>
+        </div>
+        <div>
+          <audio controls src="samples/expression_jaya_playful.wav"></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title"><span class="badge">Calm & Explanatory</span> Steady</div>
+          <div class="card-prompt">"Hey! I'm Aria, your little AI buddy!"</div>
+          <div class="card-meta">Calm, thoughtful, steady explanatory pace</div>
+        </div>
+        <div>
+          <audio controls src="samples/expression_jaya_calm.wav"></audio>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Evaluation Criteria Reference Table</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Evaluation Angle</th>
+          <th>What to Listen For</th>
+          <th>Target Standard</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Naturalness</strong></td>
+          <td>Human-like cadence, natural breathing pauses, absence of robotic artifacts or metallic buzz.</td>
+          <td>MOS &ge; 4.0</td>
+        </tr>
+        <tr>
+          <td><strong>Tamil Pronunciation</strong></td>
+          <td>Accurate articulation of Tamil retroflexes (ழ, ள, ற, ண) and short/long vowel distinctions.</td>
+          <td>Native standard</td>
+        </tr>
+        <tr>
+          <td><strong>English Pronunciation</strong></td>
+          <td>Clear Indian/neutral English vowels without forced foreign accent.</td>
+          <td>Fluent & natural</td>
+        </tr>
+        <tr>
+          <td><strong>Hindi Pronunciation</strong></td>
+          <td>Devanagari consonant conjuncts, aspiration (ख, घ, छ, झ), and nasals.</td>
+          <td>Clear Devanagari phonetics</td>
+        </tr>
+        <tr>
+          <td><strong>Tanglish / Hinglish Quality</strong></td>
+          <td>Whether Romanized colloquial speech is natural or if phonetic preprocessing is required.</td>
+          <td>Colloquial ease</td>
+        </tr>
+        <tr>
+          <td><strong>Cross-Language Voice Consistency</strong></td>
+          <td>Does "Jaya" sound like the exact same person when switching from Tamil to English to Hindi?</td>
+          <td>One recognizable identity</td>
+        </tr>
+        <tr>
+          <td><strong>Emotional Expression</strong></td>
+          <td>Genuine warmth, sadness, or excitement vs simply speeding up or changing pitch.</td>
+          <td>Emotional nuance</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

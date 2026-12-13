@@ -1,0 +1,3 @@
+﻿from pathlib import Path
+p=Path('lib/core/search/domain/search_answer_guard.dart');s=p.read_text(encoding='utf8').replace("RegExp(r'https?://[^\\s<>]+')", "RegExp(r'https?://[^\\s<>]+', caseSensitive: false)").replace("RegExp(r'\\[([^\\]]+)\\]\\(https?://[^)]+\\)')", "RegExp(r'\\[([^\\]]+)\\]\\(https?://[^)]+\\)', caseSensitive: false)").replace("RegExp(r'https?://\\S+')", "RegExp(r'https?://\\S+', caseSensitive: false)");p.write_text(s,encoding='utf8')
+p=Path('test/searchmob_answer_quality_test.dart');s=p.read_text(encoding='utf8').replace("'Sunny [1] https://fake.example.com',", "'Sunny [1] https://fake.example.com',\n      'Sunny [1] HTTPS://fake.example.com',");p.write_text(s,encoding='utf8')

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+      Permit cleartext HTTP exclusively for local loopback addresses (SearchMob).
+      SearchMob runs on the same Android device listening on 127.0.0.1 / localhost.
+      All other network traffic strictly enforces TLS (cleartext blocked by default).
+    -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

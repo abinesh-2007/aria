@@ -1,0 +1,79 @@
+INFO         | Android emulator version 36.1.9.0 (build_id 13823996) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath C:\Users\abine\AppData\Local\Android\Sdk\system-images\android-36\google_apis_playstore\x86_64\
+WARNING      | Please update the emulator to one that supports the feature(s): VulkanVirtualQueue
+INFO         | IPv4 server found: 10.185.166.3
+INFO         | Ignore IPv6 address: e01e:eb34:de01:0:e01e:eb34:de01:0
+INFO         | Ignore IPv6 address: e01e:eb34:de01:0:e01e:eb34:de01:0
+INFO         | Ignore IPv6 address: e01e:eb34:de01:0:e01e:eb34:de01:0
+INFO         | Ignore IPv6 address: e824:eb34:de01:0:e01e:eb34:de01:0
+INFO         | Ignore IPv6 address: e824:eb34:de01:0:e01e:eb34:de01:0
+INFO         | Ignore IPv6 address: e824:eb34:de01:0:e01e:eb34:de01:0
+INFO         | Ignore IPv6 address: 803a:eb34:de01:0:e01e:eb34:de01:0
+INFO         | Ignore IPv6 address: 803a:eb34:de01:0:e01e:eb34:de01:0
+INFO         | Ignore IPv6 address: 803a:eb34:de01:0:e01e:eb34:de01:0
+INFO         | Guest GLES Driver: Auto (ext controls)
+library_mode swiftshader_indirect gpu mode swiftshader_indirect
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasCompatibleHypervisor
+INFO         |      Ok: Hypervisor compatibility to run avd: `Aria_Dev_API_36` are met
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `Aria_Dev_API_36` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `Aria_Dev_API_36` are met
+ERROR        | Unable to connect to adb daemon on port: 5037
+INFO         | Storing crashdata in: C:\Users\abine\AppData\Local\Temp\\AndroidEmulator\emu-crash-36.1.9.db, detection is enabled for process: 15312
+INFO         | Initializing hardware OpenGLES emulation support
+INFO         | HealthMonitor disabled.
+INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+INFO         | Setting ICD filenames for the loader = C:\Users\abine\AppData\Local\Android\Sdk\emulator\lib64\vulkan\vk_swiftshader_icd.json
+INFO         | SharedLibrary::open for [vulkan-1.dll]
+INFO         | SharedLibrary::open for [vulkan-1.dll]: not found in map, open for the first time
+INFO         | SharedLibrary::open for [vulkan-1.dll] (win32): call LoadLibrary
+INFO         | SharedLibrary::open succeeded for [vulkan-1.dll]. File name: [C:\windows\SYSTEM32\vulkan-1.dll]
+INFO         | Added library: vulkan-1.dll
+INFO         | Selecting Vulkan device: SwiftShader Device (LLVM 10.0.0), Version: 1.2.0
+INFO         | Disabling sparse binding feature support
+INFO         | SharedLibrary::open for [libGLESv2.dll]: not found in map, open for the first time
+INFO         | SharedLibrary::open for [libGLESv2.dll] (win32): call LoadLibrary
+INFO         | SharedLibrary::open succeeded for [libGLESv2.dll]. File name: [C:\Users\abine\AppData\Local\Android\Sdk\emulator\lib64\gles_swiftshader\libGLESv2.dll]
+INFO         | SharedLibrary::open for [libEGL.dll]: not found in map, open for the first time
+INFO         | SharedLibrary::open for [libEGL.dll] (win32): call LoadLibrary
+INFO         | SharedLibrary::open succeeded for [libEGL.dll]. File name: [C:\Users\abine\AppData\Local\Android\Sdk\emulator\lib64\gles_swiftshader\libEGL.dll]
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: false
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     ASTC LDR emulation mode: Gpu
+INFO         |     enable ETC2 emulation: true
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         | Graphics Adapter Vendor Google (Google Inc.)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Sending adb public key [QAAAACf3NK5p97ChFi/33o4llynE6ftMu6sZYrlT2v3mC0+nkqgEKDiXZGgPS5yoVmMr5+BxJb7M9Mu96APp0n5u6Yr476rrEztM3ZQ2AW05qSAwsOx4DNdefgbruDgSXjGYFHUQ0PYM2iI0lNg0enCM745AsjcGg6BoABZYHV4kfKRjMkymQFnHW4vPqe+6YIiX07/qHqMT4wlmTFB9XFEvlcwS0WE5QPf/6hbRTpYMXuBKGlqFna+RtaoLqdKBBB724xjG1cwAVGBqLKwiEon6sOvSn74zJJ9+n7hknNuRsddYQqCvMVGX+keFpRvlbrlhogrWHFGoAqBkqWiezh3BU2UfDeWV7mw8D2KOPmNbNSNWwO4rogfaL4JuBYi8ocMvcG53f1hiT8oLPbfQGRXEq8FEpz4VRM5tkZVIiR5cv1aXWvKQxGWkxthta+7b782o6blP5pawit7UVp5wYbdeGpqMX8ScyvJgNR8n4F9JYOo2QY54ZBvmBOkvXvyeGhdd1Mdb1cPLOTmoonPn4G9wdkTlys5pzyihM7F4bziL4no48D5rtVqvEeV3cIEr9f2/zFC+PNNeyTCAaTQnc/8LW3zBaksfPiovCz6zO+fnQW/hoM/OGPn1JTYuNvBvT00kUxPDl/rAXrZKMXWkisTLYoMpyW8ykS2O65gitfFnv9YKLTGQbAEAAQA= @unknown]
+WHPX on Windows 10.0.26300 detected.
+Windows Hypervisor Platform accelerator is operational
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: C:\Users\abine\AppData\Local\Android\Sdk\emulator\lib\emulator_access.json
+WARNING      | *** Basic token auth should only be used by android-studio ***
+INFO         | The active JSON Web Key Sets can be found here: C:\Users\abine\AppData\Local\Temp\avd\running\15312\jwks\8678c991-be45-4e41-83e3-b3ebaaba7fcf\active.jwk
+INFO         | Scanning C:\Users\abine\AppData\Local\Temp\avd\running\15312\jwks\8678c991-be45-4e41-83e3-b3ebaaba7fcf for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: C:\Users\abine\AppData\Local\Temp\avd\running\pid_15312.ini
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig 0
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Error -1 from the snapshot callback
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.

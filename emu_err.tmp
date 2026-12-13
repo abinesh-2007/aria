@@ -1,0 +1,63 @@
+I1204 00:25:07.497038   25208 opengles.cpp:291] android_startOpenglesRenderer: gpu info
+I1204 00:25:07.497852   25208 opengles.cpp:292] GPU #1
+  Make: 8086
+  Model: Intel(R) UHD Graphics
+  Device ID: a7a8
+
+I1204 00:25:09.878054   25208 userspace-boot-properties.cpp:766] Userspace boot properties:
+I1204 00:25:09.878982   25208 userspace-boot-properties.cpp:770]   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+I1204 00:25:09.879575   25208 userspace-boot-properties.cpp:770]   androidboot.dalvik.vm.heapsize=576m
+I1204 00:25:09.880339   25208 userspace-boot-properties.cpp:770]   androidboot.debug.hwui.renderer=skiagl
+I1204 00:25:09.880851   25208 userspace-boot-properties.cpp:770]   androidboot.hardware=ranchu
+I1204 00:25:09.881053   25208 userspace-boot-properties.cpp:770]   androidboot.hardware.gltransport=pipe
+I1204 00:25:09.881128   25208 userspace-boot-properties.cpp:770]   androidboot.hardware.vulkan=ranchu
+I1204 00:25:09.881201   25208 userspace-boot-properties.cpp:770]   androidboot.logcat=*:V
+I1204 00:25:09.881270   25208 userspace-boot-properties.cpp:770]   androidboot.opengles.version=196608
+I1204 00:25:09.881348   25208 userspace-boot-properties.cpp:770]   androidboot.qemu=1
+I1204 00:25:09.881419   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.adb.pubkey=QAAAACf3NK5p97ChFi/33o4llynE6ftMu6sZYrlT2v3mC0+nkqgEKDiXZGgPS5yoVmMr5+BxJb7M9Mu96APp0n5u6Yr476rrEztM3ZQ2AW05qSAwsOx4DNdefgbruDgSXjGYFHUQ0PYM2iI0lNg0enCM745AsjcGg6BoABZYHV4kfKRjMkymQFnHW4vPqe+6YIiX07/qHqMT4wlmTFB9XFEvlcwS0WE5QPf/6hbRTpYMXuBKGlqFna+RtaoLqdKBBB724xjG1cwAVGBqLKwiEon6sOvSn74zJJ9+n7hknNuRsddYQqCvMVGX+keFpRvlbrlhogrWHFGoAqBkqWiezh3BU2UfDeWV7mw8D2KOPmNbNSNWwO4rogfaL4JuBYi8ocMvcG53f1hiT8oLPbfQGRXEq8FEpz4VRM5tkZVIiR5cv1aXWvKQxGWkxthta+7b782o6blP5pawit7UVp5wYbdeGpqMX8ScyvJgNR8n4F9JYOo2QY54ZBvmBOkvXvyeGhdd1Mdb1cPLOTmoonPn4G9wdkTlys5pzyihM7F4bziL4no48D5rtVqvEeV3cIEr9f2/zFC+PNNeyTCAaTQnc/8LW3zBaksfPiovCz6zO+fnQW/hoM/OGPn1JTYuNvBvT00kUxPDl/rAXrZKMXWkisTLYoMpyW8ykS2O65gitfFnv9YKLTGQbAEAAQA= @unknown
+I1204 00:25:09.881491   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.avd_name=Aria_Dev_API_36
+I1204 00:25:09.881560   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.camera_hq_edge_processing=0
+I1204 00:25:09.881761   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.camera_protocol_ver=1
+I1204 00:25:09.881892   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.cpuvulkan.version=4202496
+I1204 00:25:09.881975   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.gltransport.drawFlushInterval=800
+I1204 00:25:09.882105   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.gltransport.name=pipe
+I1204 00:25:09.882397   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.hwcodec.avcdec=2
+I1204 00:25:09.882519   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.hwcodec.hevcdec=2
+I1204 00:25:09.882601   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.hwcodec.vpxdec=2
+I1204 00:25:09.882730   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+I1204 00:25:09.882833   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.virtiowifi=1
+I1204 00:25:09.882916   25208 userspace-boot-properties.cpp:770]   androidboot.qemu.vsync=60
+I1204 00:25:09.883042   25208 userspace-boot-properties.cpp:770]   androidboot.serialno=EMULATOR36X1X9X0
+I1204 00:25:09.883167   25208 userspace-boot-properties.cpp:770]   androidboot.vbmeta.digest=43d61dbc053c8dbf3adaff951e5bdfcf174ece9dd24ffe8e6120f951cb412b2a
+I1204 00:25:09.883290   25208 userspace-boot-properties.cpp:770]   androidboot.vbmeta.hash_alg=sha256
+I1204 00:25:09.883412   25208 userspace-boot-properties.cpp:770]   androidboot.vbmeta.size=6784
+I1204 00:25:09.883542   25208 userspace-boot-properties.cpp:770]   androidboot.veritymode=enforcing
+pc_memory_init: above 4g size: c0000000
+netsimd I 12-03 18:55:11.514 daemon\src\rust_main.rs:100 - netsim artifacts path: "C:\\Users\\abine\\AppData\\Local\\Temp\\netsimd"
+netsimd I 12-03 18:55:11.531 daemon\src\rust_main.rs:103 - NetsimdArgs {
+    fd_startup_str: None,
+    no_cli_ui: true,
+    no_web_ui: true,
+    pcap: false,
+    disable_address_reuse: false,
+    hci_port: None,
+    connector_instance: None,
+    instance: None,
+    logtostderr: false,
+    dev: false,
+    forward_host_mdns: false,
+    vsock: None,
+    config: None,
+    host_dns: Some(
+        "10.185.166.3,2409:40f4:446b:8386::7d",
+    ),
+    http_proxy: None,
+    wifi_tap: None,
+    wifi: None,
+    test_beacons: false,
+    no_test_beacons: false,
+    no_shutdown: false,
+    verbose: false,
+    version: false,
+    rssi: None,
+}
